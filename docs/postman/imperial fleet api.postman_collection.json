@@ -1,0 +1,1539 @@
+{
+	"info": {
+		"_postman_id": "c0285620-1703-441a-85c5-9dbba272d185",
+		"name": "imperial fleet api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "8142883"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"emperor@empire.com\",\n    \"name\": \"Emperor Palpatine\",\n    \"rank\": \"admiral\",\n    \"password\": \"UnlimitedPower123!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "List Spaceships Copy",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"test@mail.com\",\n    \"password\": \"test123\",\n    \"name\": \"test\",\n    \"rank\": \"captain\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8081/api/v1/auth/register",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Access-Control-Allow-Credentials",
+									"value": "true"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Max-Age",
+									"value": "86400"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Permissions-Policy",
+									"value": "geolocation=(), microphone=(), camera=()"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000; includeSubDomains"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								},
+								{
+									"key": "X-Ratelimit-Limit",
+									"value": "10"
+								},
+								{
+									"key": "X-Ratelimit-Remaining",
+									"value": "9"
+								},
+								{
+									"key": "X-Ratelimit-Reset",
+									"value": "1754068637"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "20250801171617-6TeUAfEZ"
+								},
+								{
+									"key": "X-Xss-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 01 Aug 2025 17:16:17 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "176"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"email\": \"test@mail.com\",\n        \"name\": \"test\",\n        \"rank\": \"captain\",\n        \"is_active\": true,\n        \"created_at\": \"2025-08-01T17:16:17Z\",\n        \"updated_at\": \"2025-08-01T17:16:17Z\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"emperor@empire.com\",\n    \"password\": \"UnlimitedPower123!\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Login",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"test@mail.com\",\n    \"password\": \"test123\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8081/api/v1/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Access-Control-Allow-Credentials",
+									"value": "true"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Max-Age",
+									"value": "86400"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Permissions-Policy",
+									"value": "geolocation=(), microphone=(), camera=()"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000; includeSubDomains"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								},
+								{
+									"key": "X-Ratelimit-Limit",
+									"value": "10"
+								},
+								{
+									"key": "X-Ratelimit-Remaining",
+									"value": "9"
+								},
+								{
+									"key": "X-Ratelimit-Reset",
+									"value": "1754068686"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "20250801171706-zjklmnop"
+								},
+								{
+									"key": "X-Xss-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 01 Aug 2025 17:17:06 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "922"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJlbWFpbCI6InRlc3RAbWFpbC5jb20iLCJuYW1lIjoidGVzdCIsInJhbmsiOiJjYXB0YWluIiwiaXNfYWN0aXZlIjp0cnVlLCJpc3MiOiJpbXBlcmlhbC1mbGVldC1hcGkiLCJzdWIiOiJ1c2VyOjEiLCJhdWQiOlsiaW1wZXJpYWwtZmxlZXQtdXNlcnMiXSwiZXhwIjoxNzU0MDcyMjI2LCJuYmYiOjE3NTQwNjg2MjYsImlhdCI6MTc1NDA2ODYyNn0.dsoMQdlO2TCipEz7T-6FdZQ2vK3ttek9Up09z4ESiO8\",\n        \"token_type\": \"Bearer\",\n        \"expires_in\": 3600,\n        \"refresh_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJlbWFpbCI6InRlc3RAbWFpbC5jb20iLCJpc3MiOiJpbXBlcmlhbC1mbGVldC1hcGkiLCJzdWIiOiJyZWZyZXNoOjEiLCJhdWQiOlsiaW1wZXJpYWwtZmxlZXQtdXNlcnMiXSwiZXhwIjoxNzU0NjczNDI2LCJuYmYiOjE3NTQwNjg2MjYsImlhdCI6MTc1NDA2ODYyNn0.Fxi2WQcC4Wn8gdsfu4cMTs5N5uO1huxLOW7O22eeOI4\",\n        \"user\": {\n            \"id\": 1,\n            \"email\": \"test@mail.com\",\n            \"name\": \"test\",\n            \"rank\": \"captain\",\n            \"is_active\": true,\n            \"created_at\": \"2025-08-01T17:16:17Z\",\n            \"updated_at\": \"2025-08-01T17:16:17Z\"\n        }\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Spaceships",
+			"item": [
+				{
+					"name": "List Spaceships",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/spaceships",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"spaceships"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "List Spaceships",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8081/api/v1/spaceships",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"spaceships"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Access-Control-Allow-Credentials",
+									"value": "true"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Max-Age",
+									"value": "86400"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Permissions-Policy",
+									"value": "geolocation=(), microphone=(), camera=()"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000; includeSubDomains"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								},
+								{
+									"key": "X-Ratelimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-Ratelimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "X-Ratelimit-Reset",
+									"value": "1754068844"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "20250801171944-i023pqL6"
+								},
+								{
+									"key": "X-Xss-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 01 Aug 2025 17:19:44 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "198"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"data\": [\n            {\n                \"id\": 1,\n                \"name\": \"Interdictor Immobilizer 418\",\n                \"status\": \"operational\"\n            }\n        ],\n        \"pagination\": {\n            \"page\": 1,\n            \"limit\": 10,\n            \"total\": 1,\n            \"total_pages\": 1,\n            \"has_next\": false,\n            \"has_prev\": false\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "List Spaceships stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/spaceships/stats",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"spaceships",
+								"stats"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "List Spaceships Stats",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8081/api/v1/spaceships/stats",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"spaceships",
+										"stats"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Access-Control-Allow-Credentials",
+									"value": "true"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Max-Age",
+									"value": "86400"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Permissions-Policy",
+									"value": "geolocation=(), microphone=(), camera=()"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000; includeSubDomains"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								},
+								{
+									"key": "X-Ratelimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-Ratelimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "X-Ratelimit-Reset",
+									"value": "1754070175"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "20250801174155-uH2In3Jo"
+								},
+								{
+									"key": "X-Xss-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 01 Aug 2025 17:41:55 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "620"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"total\": 2,\n        \"by_status\": {\n            \"maintenance\": 1,\n            \"operational\": 1\n        },\n        \"by_class\": {\n            \"Imperial I-class Star Destroyer\": 1,\n            \"Interdictor-class Star Destroyer\": 1\n        },\n        \"total_value\": 360000000,\n        \"total_crew\": 40800,\n        \"average_value\": 180000000,\n        \"average_crew\": 20400,\n        \"most_expensive\": {\n            \"id\": 3,\n            \"name\": \"Interdictor Immobilizer 428\",\n            \"status\": \"operational\"\n        },\n        \"largest_crew\": {\n            \"id\": 2,\n            \"name\": \"Imperial Star Destroyer Devastator - Upgraded\",\n            \"status\": \"maintenance\"\n        },\n        \"recently_added\": [\n            {\n                \"id\": 3,\n                \"name\": \"Interdictor Immobilizer 428\",\n                \"status\": \"operational\"\n            },\n            {\n                \"id\": 2,\n                \"name\": \"Imperial Star Destroyer Devastator - Upgraded\",\n                \"status\": \"maintenance\"\n            }\n        ]\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "List Spaceships by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/spaceships/:id",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"spaceships",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "List Spaceships by ID",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8081/api/v1/spaceships/:id",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"spaceships",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Access-Control-Allow-Credentials",
+									"value": "true"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Max-Age",
+									"value": "86400"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Permissions-Policy",
+									"value": "geolocation=(), microphone=(), camera=()"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000; includeSubDomains"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								},
+								{
+									"key": "X-Ratelimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-Ratelimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "X-Ratelimit-Reset",
+									"value": "1754069995"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "20250801173855-eCYDjZEk"
+								},
+								{
+									"key": "X-Xss-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 01 Aug 2025 17:38:55 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "342"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 2,\n        \"name\": \"Interdictor Immobilizer 418\",\n        \"class\": \"Interdictor-class Star Destroyer\",\n        \"crew\": 2800,\n        \"image\": \"https://starwars.fandom.com/wiki/Interdictor\",\n        \"value\": 200000000,\n        \"status\": \"operational\",\n        \"created_at\": \"2025-08-01T17:21:22Z\",\n        \"updated_at\": \"2025-08-01T17:21:22Z\",\n        \"creator\": {\n            \"id\": 1,\n            \"name\": \"test\",\n            \"rank\": \"captain\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Create Spaceships",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Interdictor Immobilizer 418\",\n    \"class\": \"Interdictor-class Star Destroyer\",\n    \"crew\": 2800,\n    \"image\": \"https://starwars.fandom.com/wiki/Interdictor\",\n    \"value\": 200000000.00,\n    \"status\": \"operational\",\n    \"armament\": [\n        {\n            \"title\": \"Quad Heavy Turbolaser\",\n            \"quantity\": 20\n        },\n        {\n            \"title\": \"Gravity Well Projector\",\n            \"quantity\": 4\n        },\n        {\n            \"title\": \"TIE Fighter Squadron\",\n            \"quantity\": 24\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/spaceships",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"spaceships"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Create Spaceships",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Interdictor Immobilizer 428\",\n    \"class\": \"Interdictor-class Star Destroyer\",\n    \"crew\": 2800,\n    \"image\": \"https://starwars.fandom.com/wiki/Interdictor\",\n    \"value\": 200000000.00,\n    \"status\": \"operational\",\n    \"armament\": [\n        {\n            \"title\": \"Quad Heavy Turbolaser\",\n            \"quantity\": 20\n        },\n        {\n            \"title\": \"Gravity Well Projector\",\n            \"quantity\": 4\n        },\n        {\n            \"title\": \"TIE Fighter Squadron\",\n            \"quantity\": 24\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8081/api/v1/spaceships",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"spaceships"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Access-Control-Allow-Credentials",
+									"value": "true"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Max-Age",
+									"value": "86400"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Permissions-Policy",
+									"value": "geolocation=(), microphone=(), camera=()"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000; includeSubDomains"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								},
+								{
+									"key": "X-Ratelimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-Ratelimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "X-Ratelimit-Reset",
+									"value": "1754070017"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "20250801173917-cWhDYjF0"
+								},
+								{
+									"key": "X-Xss-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 01 Aug 2025 17:39:17 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "500"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 3,\n        \"name\": \"Interdictor Immobilizer 428\",\n        \"class\": \"Interdictor-class Star Destroyer\",\n        \"crew\": 2800,\n        \"image\": \"https://starwars.fandom.com/wiki/Interdictor\",\n        \"value\": 200000000,\n        \"status\": \"operational\",\n        \"armament\": [\n            {\n                \"title\": \"Gravity Well Projector\",\n                \"qty\": \"1\"\n            },\n            {\n                \"title\": \"Quad Heavy Turbolaser\",\n                \"qty\": \"1\"\n            },\n            {\n                \"title\": \"TIE Fighter Squadron\",\n                \"qty\": \"1\"\n            }\n        ],\n        \"created_at\": \"2025-08-01T17:39:17Z\",\n        \"updated_at\": \"2025-08-01T17:39:17Z\",\n        \"creator\": {\n            \"id\": 2,\n            \"name\": \"Emperor Palpatine\",\n            \"rank\": \"admiral\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Update Spaceships",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Imperial Star Destroyer Devastator - Upgraded\",\n    \"class\": \"Imperial I-class Star Destroyer\",\n    \"crew\": 38000,\n    \"image\": \"https://starwars.fandom.com/wiki/Devastator\",\n    \"value\": 160000000,\n    \"status\": \"maintenance\",\n    \"armament\": [\n        {\n            \"title\": \"Heavy Turbolaser Battery\",\n            \"quantity\": 65\n        },\n        {\n            \"title\": \"Ion Cannon\",\n            \"quantity\": 60\n        },\n        {\n            \"title\": \"Proton Torpedo Launcher\",\n            \"quantity\": 10\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/spaceships/:id",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"spaceships",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Update Spaceships",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Imperial Star Destroyer Devastator - Upgraded\",\n    \"class\": \"Imperial I-class Star Destroyer\",\n    \"crew\": 38000,\n    \"image\": \"https://starwars.fandom.com/wiki/Devastator\",\n    \"value\": 160000000,\n    \"status\": \"maintenance\",\n    \"armament\": [\n        {\n            \"title\": \"Heavy Turbolaser Battery\",\n            \"quantity\": 65\n        },\n        {\n            \"title\": \"Ion Cannon\",\n            \"quantity\": 60\n        },\n        {\n            \"title\": \"Proton Torpedo Launcher\",\n            \"quantity\": 10\n        }\n    ]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8081/api/v1/spaceships/:id",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"spaceships",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Access-Control-Allow-Credentials",
+									"value": "true"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Max-Age",
+									"value": "86400"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Permissions-Policy",
+									"value": "geolocation=(), microphone=(), camera=()"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000; includeSubDomains"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								},
+								{
+									"key": "X-Ratelimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-Ratelimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "X-Ratelimit-Reset",
+									"value": "1754069801"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "20250801173541-vUfAWhCY"
+								},
+								{
+									"key": "X-Xss-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 01 Aug 2025 17:35:41 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "548"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"name\": \"Imperial Star Destroyer Devastator - Upgraded\",\n        \"class\": \"Imperial I-class Star Destroyer\",\n        \"crew\": 38000,\n        \"image\": \"https://starwars.fandom.com/wiki/Devastator\",\n        \"value\": 160000000,\n        \"status\": \"maintenance\",\n        \"armament\": [\n            {\n                \"title\": \"Heavy Turbolaser Battery\",\n                \"qty\": \"1\"\n            },\n            {\n                \"title\": \"Ion Cannon\",\n                \"qty\": \"1\"\n            },\n            {\n                \"title\": \"Proton Torpedo Launcher\",\n                \"qty\": \"1\"\n            }\n        ],\n        \"created_at\": \"2025-08-01T17:19:28Z\",\n        \"updated_at\": \"2025-08-01T17:35:41Z\",\n        \"creator\": {\n            \"id\": 1,\n            \"name\": \"test\",\n            \"rank\": \"captain\"\n        },\n        \"updater\": {\n            \"id\": 1,\n            \"name\": \"test\",\n            \"rank\": \"captain\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Delete Spaceships",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/spaceships/:id",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"spaceships",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Update Spaceships Copy",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8081/api/v1/spaceships/:id",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8081",
+									"path": [
+										"api",
+										"v1",
+										"spaceships",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Access-Control-Allow-Credentials",
+									"value": "true"
+								},
+								{
+									"key": "Access-Control-Allow-Headers",
+									"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+								},
+								{
+									"key": "Access-Control-Allow-Methods",
+									"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Access-Control-Max-Age",
+									"value": "86400"
+								},
+								{
+									"key": "Content-Security-Policy",
+									"value": "default-src 'self'"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Permissions-Policy",
+									"value": "geolocation=(), microphone=(), camera=()"
+								},
+								{
+									"key": "Referrer-Policy",
+									"value": "strict-origin-when-cross-origin"
+								},
+								{
+									"key": "Strict-Transport-Security",
+									"value": "max-age=31536000; includeSubDomains"
+								},
+								{
+									"key": "X-Content-Type-Options",
+									"value": "nosniff"
+								},
+								{
+									"key": "X-Frame-Options",
+									"value": "DENY"
+								},
+								{
+									"key": "X-Ratelimit-Limit",
+									"value": "100"
+								},
+								{
+									"key": "X-Ratelimit-Remaining",
+									"value": "99"
+								},
+								{
+									"key": "X-Ratelimit-Reset",
+									"value": "1754069964"
+								},
+								{
+									"key": "X-Request-Id",
+									"value": "20250801173824-TPuQvbRw"
+								},
+								{
+									"key": "X-Xss-Protection",
+									"value": "1; mode=block"
+								},
+								{
+									"key": "Date",
+									"value": "Fri, 01 Aug 2025 17:38:24 GMT"
+								},
+								{
+									"key": "Content-Length",
+									"value": "16"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"success\": true\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Health",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"health"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "List Spaceships Copy",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"health"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Max-Age",
+							"value": "86400"
+						},
+						{
+							"key": "Content-Security-Policy",
+							"value": "default-src 'self'"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Permissions-Policy",
+							"value": "geolocation=(), microphone=(), camera=()"
+						},
+						{
+							"key": "Referrer-Policy",
+							"value": "strict-origin-when-cross-origin"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=31536000; includeSubDomains"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "X-Ratelimit-Limit",
+							"value": "1000"
+						},
+						{
+							"key": "X-Ratelimit-Remaining",
+							"value": "999"
+						},
+						{
+							"key": "X-Ratelimit-Reset",
+							"value": "1754068558"
+						},
+						{
+							"key": "X-Request-Id",
+							"value": "20250801171458-a7Ns8O9P"
+						},
+						{
+							"key": "X-Xss-Protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 01 Aug 2025 17:14:58 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "104"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"service\": \"imperial-fleet-api\",\n    \"status\": \"healthy\",\n    \"timestamp\": \"2025-08-01T17:14:58Z\",\n    \"version\": \"1.0.0\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Health ready",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/health/ready",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"health",
+						"ready"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Health Copy",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/health/ready",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"health",
+								"ready"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Max-Age",
+							"value": "86400"
+						},
+						{
+							"key": "Content-Security-Policy",
+							"value": "default-src 'self'"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Permissions-Policy",
+							"value": "geolocation=(), microphone=(), camera=()"
+						},
+						{
+							"key": "Referrer-Policy",
+							"value": "strict-origin-when-cross-origin"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=31536000; includeSubDomains"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "X-Ratelimit-Limit",
+							"value": "1000"
+						},
+						{
+							"key": "X-Ratelimit-Remaining",
+							"value": "999"
+						},
+						{
+							"key": "X-Ratelimit-Reset",
+							"value": "1754068569"
+						},
+						{
+							"key": "X-Request-Id",
+							"value": "20250801171509-pMN8Ot9u"
+						},
+						{
+							"key": "X-Xss-Protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 01 Aug 2025 17:15:09 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "92"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"checks\": {\n        \"auth\": \"ok\",\n        \"database\": \"ok\"\n    },\n    \"status\": \"ready\",\n    \"timestamp\": \"2025-08-01T17:15:09Z\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Health live",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/health/live",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"health",
+						"live"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Health ready Copy",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/health/live",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"health",
+								"live"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Origin, Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Max-Age",
+							"value": "86400"
+						},
+						{
+							"key": "Content-Security-Policy",
+							"value": "default-src 'self'"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Permissions-Policy",
+							"value": "geolocation=(), microphone=(), camera=()"
+						},
+						{
+							"key": "Referrer-Policy",
+							"value": "strict-origin-when-cross-origin"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=31536000; includeSubDomains"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "X-Ratelimit-Limit",
+							"value": "1000"
+						},
+						{
+							"key": "X-Ratelimit-Remaining",
+							"value": "999"
+						},
+						{
+							"key": "X-Ratelimit-Reset",
+							"value": "1754068582"
+						},
+						{
+							"key": "X-Request-Id",
+							"value": "20250801171522-QAhDk0Ho"
+						},
+						{
+							"key": "X-Xss-Protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 01 Aug 2025 17:15:22 GMT"
+						},
+						{
+							"key": "Content-Length",
+							"value": "53"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"status\": \"alive\",\n    \"timestamp\": \"2025-08-01T17:15:22Z\"\n}"
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJlbWFpbCI6ImVtcGVyb3JAZW1waXJlLmNvbSIsIm5hbWUiOiJFbXBlcm9yIFBhbHBhdGluZSIsInJhbmsiOiJhZG1pcmFsIiwiaXNfYWN0aXZlIjp0cnVlLCJpc3MiOiJpbXBlcmlhbC1mbGVldC1hcGkiLCJzdWIiOiJ1c2VyOjEiLCJhdWQiOlsiaW1wZXJpYWwtZmxlZXQtdXNlcnMiXSwiZXhwIjoxNzU0MDc2MTU0LCJuYmYiOjE3NTQwNzI1NTQsImlhdCI6MTc1NDA3MjU1NH0.Frg3hEVQnWlr2C2P2eMCQ0cPsqHRaxr4ZvmsgpJCk5Y",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
