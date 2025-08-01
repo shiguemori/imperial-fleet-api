@@ -1,0 +1,60 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+ARCHITECTURE.md
+*.md
+
+# Test files
+test/
+*_test.go
+coverage.out
+coverage.html
+
+# Development files
+.env
+.env.local
+.env.development
+.env.test
+.air.toml
+tmp/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Dependencies
+vendor/
+
+# Build artifacts
+bin/
+dist/
+build/
+
+# Docker files
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Scripts
+scripts/
+monitoring/
+nginx/
+
+# Temporary files
+*.tmp
+*.temp
+

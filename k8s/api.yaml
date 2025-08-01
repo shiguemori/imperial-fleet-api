@@ -1,0 +1,284 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: imperial-fleet-api
+  namespace: imperial-fleet
+  labels:
+    app.kubernetes.io/name: imperial-fleet-api
+    app.kubernetes.io/component: api
+    app.kubernetes.io/part-of: imperial-fleet
+    app.kubernetes.io/version: "1.0.0"
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: imperial-fleet-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: imperial-fleet-api
+        app.kubernetes.io/component: api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: imperial-fleet-api
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+      - name: api
+        image: ghcr.io/imperial-fleet/api:IMAGE_TAG
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        env:
+        - name: ENV
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: ENV
+        - name: SERVER_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: SERVER_HOST
+        - name: SERVER_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: SERVER_PORT
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: DB_HOST
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: DB_PORT
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: DB_NAME
+        - name: DB_USER
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: DB_USER
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: imperial-fleet-secrets
+              key: DB_PASSWORD
+        - name: REDIS_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: REDIS_HOST
+        - name: REDIS_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: REDIS_PORT
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: imperial-fleet-secrets
+              key: JWT_SECRET
+        - name: JWT_ACCESS_TOKEN_TTL
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: JWT_ACCESS_TOKEN_TTL
+        - name: JWT_REFRESH_TOKEN_TTL
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: JWT_REFRESH_TOKEN_TTL
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: LOG_LEVEL
+        - name: LOG_FORMAT
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: LOG_FORMAT
+        - name: TRACING_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: TRACING_ENABLED
+        - name: TRACING_SERVICE_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: TRACING_SERVICE_NAME
+        - name: TRACING_JAEGER_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: TRACING_JAEGER_ENDPOINT
+        - name: TRACING_SAMPLING_RATE
+          valueFrom:
+            configMapKeyRef:
+              name: imperial-fleet-config
+              key: TRACING_SAMPLING_RATE
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+        - name: cache
+          mountPath: /app/cache
+      volumes:
+      - name: tmp
+        emptyDir: {}
+      - name: cache
+        emptyDir: {}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app.kubernetes.io/name
+                  operator: In
+                  values:
+                  - imperial-fleet-api
+              topologyKey: kubernetes.io/hostname
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: imperial-fleet-api
+  namespace: imperial-fleet
+  labels:
+    app.kubernetes.io/name: imperial-fleet-api
+    app.kubernetes.io/component: api
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8080"
+    prometheus.io/path: "/metrics"
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: http
+    protocol: TCP
+    name: http
+  selector:
+    app.kubernetes.io/name: imperial-fleet-api
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: imperial-fleet-api
+  namespace: imperial-fleet
+  labels:
+    app.kubernetes.io/name: imperial-fleet-api
+    app.kubernetes.io/component: api
+automountServiceAccountToken: false
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: imperial-fleet-api-pdb
+  namespace: imperial-fleet
+  labels:
+    app.kubernetes.io/name: imperial-fleet-api
+    app.kubernetes.io/component: api
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: imperial-fleet-api
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: imperial-fleet-api-hpa
+  namespace: imperial-fleet
+  labels:
+    app.kubernetes.io/name: imperial-fleet-api
+    app.kubernetes.io/component: api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: imperial-fleet-api
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 10
+        periodSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Percent
+        value: 50
+        periodSeconds: 60
+      - type: Pods
+        value: 2
+        periodSeconds: 60
+      selectPolicy: Max
+
